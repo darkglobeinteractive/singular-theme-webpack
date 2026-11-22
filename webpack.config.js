@@ -8,6 +8,7 @@ const config = {
       './src/scss/public.scss',
       './libs/mmenu/dist/mmenu.js',
       './src/js/dom-context.js',
+      './src/js/match-heights.js',
       './block-patterns/js/block-patterns-shared.js',
       './block-patterns/js/block-patterns-public.js',
       './blocks/blocks-shared.js',
@@ -28,6 +29,7 @@ const config = {
       './src/scss/admin.scss',
       './src/js/acf-api.js',
       './src/js/dom-context.js',
+      './src/js/match-heights.js',
       './block-patterns/js/block-patterns-shared.js',
       './blocks/blocks-shared.js'
     ],
