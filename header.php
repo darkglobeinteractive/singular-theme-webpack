@@ -37,16 +37,18 @@ $gv = singular_global_vars();
       <header id="header">
 				<div class="wrap">
 	        <?php include( locate_template( 'templates/logo.php', false, false ) ); ?>
-	        <?php
-					wp_nav_menu( array(
-						'theme_location' => 'main-menu-nav',
-						'menu_class' => 'menu',
-						'container' => 'nav',
-	          'container_id' => 'navigation',
-						'container_aria_label' => 'Primary Navigation',
-						'depth' => 2
-					) );
-					?>
+					<?php if ( has_nav_menu( 'main-menu-nav' ) ): ?>
+						<?php
+						wp_nav_menu( array(
+							'theme_location' => 'main-menu-nav',
+							'menu_class' => 'menu',
+							'container' => 'nav',
+							'container_id' => 'navigation',
+							'container_aria_label' => 'Primary Navigation',
+							'depth' => 2
+						) );
+						?>
+					<?php endif; ?>
 					<button id="mm-trigger" aria-label="Mobile Menu Toggle">
 						<span class="trigger-title">Mobile Menu</span>
 						<span class="trigger-wrapper">
