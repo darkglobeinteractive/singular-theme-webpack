@@ -1,6 +1,7 @@
 <?php
 // Grab global variables from custom function.php function
 $gv = singular_global_vars();
+$qid = $gv['qid'];
 
 // Set default page title
 $banner_title = get_the_title();
@@ -19,8 +20,8 @@ if ( is_search() ) {
 } elseif ( get_post_type() === 'post' ) {
   $banner_title = 'Blog';
 // Override title if Custom Fields custom_page_title exists
-} elseif ( $gv['qoc'] && get_field( 'custom_page_title', $gv['qid'] ) ) {
-  $banner_title = get_field( 'custom_page_title', $gv['qid'] );
+} elseif ( $gv['qoc'] && get_field( 'custom_page_title', $qid ) ) {
+  $banner_title = get_field( 'custom_page_title', $qid );
 }
 
 // Build the title element
@@ -37,3 +38,8 @@ if ( get_post_type() == 'post' && ( !is_category() && !is_tag() ) ) {
     </div>
   </div>
 </div>
+<?php
+if ( function_exists('yoast_breadcrumb') && $qid && get_field( 'banner_suppress_breadcrumbs', $qid ) !== true ) {
+  yoast_breadcrumb( '<nav class="banner-breadcrumbs" aria-label="Breadcrumbs">','</nav>' );
+}
+?>

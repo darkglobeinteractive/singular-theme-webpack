@@ -86,3 +86,8 @@ $rich_banner_button = ( get_field( 'rich_banner_button', $qid ) ? singular_assem
   <?php endif; ?>
   <?php echo $rich_banner_image_object; ?>
 </div>
+<?php
+if ( function_exists('yoast_breadcrumb') && $qid && get_field( 'banner_suppress_breadcrumbs', $qid ) !== true ) {
+  yoast_breadcrumb( '<nav class="banner-breadcrumbs" aria-label="Breadcrumbs">','</nav>' );
+}
+?>

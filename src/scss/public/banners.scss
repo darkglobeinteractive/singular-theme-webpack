@@ -159,3 +159,27 @@
   right: 0;
   @include prefix-gen(transform, translateX(0) translateY(0));
 }
+
+// breadcrumbs
+.banner-breadcrumbs { 
+  position: relative;
+  z-index: 1;
+  background-color: var(--brand-primary);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 700;
+}
+.banner-breadcrumbs > span { 
+  display: block;
+  padding: 10px 210px;
+  margin: 0 auto;
+}
+.banner-breadcrumbs > span > span { }
+.banner-breadcrumbs > span > span a { 
+  color: var(--white);
+  text-decoration: underline;
+}
+.banner-breadcrumbs > span > span a:hover {
+  text-decoration: none;
+}
+.banner-breadcrumbs > span > span.breadcrumb_last { }
