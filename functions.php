@@ -15,6 +15,7 @@ include( 'blocks/blocks.php' );
 /* https://developer.wordpress.org/reference/functions/add_theme_support/ */
 function singular_setup_theme_supported_features() {
   add_theme_support( 'menus' );
+  
   add_theme_support( 'post-thumbnails' );
   add_theme_support( 'responsive-embeds' );
   add_theme_support( 'wp-block-styles' );
@@ -22,6 +23,7 @@ function singular_setup_theme_supported_features() {
 
   // Add block editor styles
   add_theme_support( 'editor-styles' );
+  add_theme_support( 'appearance-tools' );
   add_editor_style( 'assets/blockeditor.css' );
 
   // Register navigation menus
