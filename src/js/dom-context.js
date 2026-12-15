@@ -102,7 +102,10 @@ the relevant webpack entry array(s) *before* any script that calls
     // MutationObserver there. WordPress always sets this body class
     // server-side, so unlike the iframe itself there's no mount-timing race
     // to worry about here.
-    if (!document.body.classList.contains('wp-admin')) {
+    // document.body can be null when this runs inside the editor canvas
+    // iframe (WordPress loads enqueue_block_assets scripts there too); the
+    // iframe never contains another canvas iframe, so bail out there as well.
+    if (!document.body || !document.body.classList.contains('wp-admin')) {
       return;
     }
 

@@ -1,14 +1,13 @@
 /* WORDPRESS CORE STYLE PRESERVATIONS --------------------------- */
-.wp-block-post-title,
-.rich-text [data-rich-text-placeholder],
+// Rules that target the block editor canvas (post title, rich-text
+// placeholders, .editor-styles-wrapper) live in admin/editor-styles.scss.
+// Keep them out of this file: any canvas selector here makes WordPress copy
+// all of admin.css into the editor iframe and log an "added to the iframe
+// incorrectly" warning.
 .wp-core-ui .button,
 .wp-core-ui .button-primary,
 .wp-core-ui .button-secondary {
   font-family: -apple-system, "system-ui", "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif !important;
-}
-.editor-styles-wrapper a.link-url,
-.editor-styles-wrapper a.acf-icon {
-  color: unset !important;
 }
 
 

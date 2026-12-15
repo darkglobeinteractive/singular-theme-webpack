@@ -35,6 +35,9 @@ const config = {
     ],
     blockeditor: [
       './src/scss/admin-block-editor.scss'
+    ],
+    editorcontrols: [
+      './src/js/block-max-width.js'
     ]
   },
   output: {

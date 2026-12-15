@@ -1,3 +1,18 @@
+/* WORDPRESS CORE STYLE PRESERVATIONS --------------------------- */
+// Moved from admin/admin-styles.scss so admin.css isn't copied into the iframe
+.wp-block-post-title,
+.rich-text [data-rich-text-placeholder],
+.editor-styles-wrapper .wp-core-ui .button,
+.editor-styles-wrapper .wp-core-ui .button-primary,
+.editor-styles-wrapper .wp-core-ui .button-secondary {
+  font-family: -apple-system, "system-ui", "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif !important;
+}
+.editor-styles-wrapper a.link-url,
+.editor-styles-wrapper a.acf-icon {
+  color: unset !important;
+}
+
+
 /* Main column width */
 .wp-block {
   max-width: 100%;

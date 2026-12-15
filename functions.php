@@ -144,6 +144,12 @@ function singular_admin_block_editor_styles() {
 }
 add_action( 'enqueue_block_assets', 'singular_admin_block_editor_styles' );
 
+// Custom block sidebar controls (e.g. Max Width) -- editor UI only, so it loads outside the editor iframe
+function singular_block_editor_controls() {
+  wp_enqueue_script( 'editor-controls-js', get_template_directory_uri().'/assets/editorcontrols.min.js', array( 'wp-hooks', 'wp-compose', 'wp-element', 'wp-block-editor', 'wp-components' ), singular_theme_filemtime( '/assets/editorcontrols.min.js' ), true );
+}
+add_action( 'enqueue_block_editor_assets', 'singular_block_editor_controls' );
+
 
 /* LOGIN PAGE UPDATES ------------------------------------------- */
 function singular_login_css() {
