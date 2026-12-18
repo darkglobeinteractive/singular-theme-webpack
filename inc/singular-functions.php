@@ -1,4 +1,27 @@
 <?php
+// ADMIN NOTICE: Outputs a message that is only visible in the admin (e.g. the block editor preview)
+// $title: The title of the notice (e.g. the block's name)
+// $description: The message explaining what's missing or needs attention
+// Example: singular_admin_notice( 'Full Width CTA', 'Please add a title and text to display this block.' )
+function singular_admin_notice( $title, $description = '' ) {
+
+  // Only output the notice in the admin
+  if ( !is_admin() ) {
+    return;
+  }
+
+  echo '<div class="admin-notice">';
+  if ( $title ) {
+    echo '<div class="admin-notice-title">'.esc_html( $title ).'</div>';
+  }
+  if ( $description ) {
+    echo '<div class="admin-notice-description">'.wp_kses_post( $description ).'</div>';
+  }
+  echo '</div>';
+
+}
+
+
 // ASSEMBLE LINK: Receives a link field and returns the assembled element
 // $link_object: The link field which contains the url, title and target variables
 // $default_title: In case the title isn't set by the link field

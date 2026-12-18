@@ -36,3 +36,22 @@
 .editor-styles-wrapper h1:not(.wp-block-post-title) {
   font-family: $font-standard;
 }
+
+
+/* ADMIN NOTICE STYLES ------------------------------------------ */
+.admin-notice {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px dashed #ccc;
+  padding: 50px;
+  color: #666;
+  text-align: center;
+
+  .admin-notice-title {
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .admin-notice-description { }
+
+}
