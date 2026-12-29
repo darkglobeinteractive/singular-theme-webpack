@@ -1,6 +1,12 @@
+// The header.php file adds the .js class to the html element when JavaScript is enabled
+
 /* GLOBAL ELEMENTS ---------------------------------------------- */
-html.js #footer > .wrap {
-  opacity: 0;
+html.js {
+  
+  #footer > .wrap {
+    opacity: 0;
+  }
+
 }
 
 
@@ -9,8 +15,12 @@ html.js #footer > .wrap {
 
 
 // fade-in
-html.js .st-animate.fade-in {
-  opacity: 0;
+html.js {
+
+  .st-animate.fade-in {
+    opacity: 0;
+  }
+
 }
 
 
@@ -18,57 +28,81 @@ html.js .st-animate.fade-in {
 .im-animate { }
 
 // fade-in
-html.js .im-animate.fade-in {
-  opacity: 0;
-}
+html.js {
+  
+  .im-animate.fade-in {
+    opacity: 0;
+  }
 
-// stagger fade
-html.js .im-animate.stagger-fade {
-  opacity: 0;
+  // stagger fade
+  .im-animate.stagger-fade {
+    opacity: 0;
+  }
+
 }
 
 
 /* GLOBAL/STANDARD BLOCKS AND SITUATIONS ------------------------ */
+html.js {
 
-// basic content wrapper
-html.js .wp-block-singular > .wp-block-group__inner-container {
-  opacity: 0;
+  // basic content wrapper
+  .wp-block-singular {
+
+    & > .wp-block-group__inner-container {
+      opacity: 0;
+    }
+
+    // accordions
+    &.accordion-container {
+
+      & > .wp-block-group__inner-container {
+        opacity: 1;
+      }
+
+      .accordion-item { 
+        opacity: 0;
+      }
+
+    }
+
+  }
+
 }
 
-// accordions
-html.js .wp-block-singular.accordion-container > .wp-block-group__inner-container {
-  opacity: 1;
-}
-html.js .wp-block-singular.accordion-container .accordion-item { 
-  opacity: 0;
-}
 
-// post banners
-html.js #banner-post .content-wrap > *,
-html.js #banner-post .post-banner-section {
-  opacity: 0;
-}
-#banner-post .content-wrap > * {
-  position: relative;
-}
-
-// rich banners 
+/* RICH BANNERS ------------------------------------------------- */
 .banner-rich .content-wrap > * {
   position: relative;
 }
-html.js .banner-rich .content-wrap > * {
-  opacity: 0;
+
+html.js {
+  
+  .banner-rich .content-wrap > * {
+    opacity: 0;
+  }
+
 }
 
-// search results
-html.js #search-results .search-result {
-  opacity: 0;
+
+/* SEARCH RESULTS ----------------------------------------------- */
+html.js {
+  
+  #search-results .search-result {
+    opacity: 0;
+  }
+
 }
 
-// simple banner
+
+/* SIMPLE BANNERS ----------------------------------------------- */
 .banner .content > * {
   position: relative;
 }
-html.js .banner .content > * {
-  opacity: 0;
+
+html.js {
+
+  .banner .content > * {
+    opacity: 0;
+  }
+
 }

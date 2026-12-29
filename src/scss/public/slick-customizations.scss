@@ -1,10 +1,12 @@
-// The following classes hides everything intended for a slick slider but the first child by default
+// The following class hides everything intended for a slick slider but the first child by default
 // This prevents a flash of the original content which can be jarring if it's within the initial view
 .slick-loading {
   overflow: hidden;
-}
-.slick-loading > *:not(:first-child) { 
-  display: none; 
+
+  & > *:not(:first-child) { 
+    display: none; 
+  }
+
 }
 
 // Customized styles
@@ -13,45 +15,62 @@
 }
 .slick-dots {
   bottom: -50px;
+  
+  li {
+    height: 20px;
+    width: 20px;
+  
+    button {
+      height: 100%;
+      width: 100%;
+      border-radius: 100%;
+      background-color: rgba(0, 0, 0, 0.75);
+    
+      .slick-dot-icon {
+        display: none;
+      }
+
+    }
+
+    &.slick-active {
+      
+      button {
+        background-color: rgba(0, 0, 0, 1);
+      }
+
+    }
+
+  }
+
 }
-.slick-dots li {
-  height: 20px;
-  width: 20px;
-}
-.slick-dots li button {
-  height: 100%;
-  width: 100%;
-  border-radius: 100%;
-  background-color: rgba(0, 0, 0, 0.75);
-}
-.slick-dots li button .slick-dot-icon {
-  display: none;
-}
-.slick-dots li.slick-active button {
-  background-color: rgba(0, 0, 0, 1);
-}
+
+// Auto play controls
 .slick-autoplay-toggle-button {
   bottom: 12px;
   left: 12px;
   opacity: 1;
   padding: 0;
-}
-.slick-autoplay-toggle-button .slick-play-icon:before,
-.slick-autoplay-toggle-button .slick-pause-icon::before {
-  @include pseudo-gen('', block, relative, 10);
-  overflow: hidden;
-  height: 20px;
-  width: 20px;
-  background: transparent url('../img/spacer.gif') 0 0 no-repeat;
-  background-size: 100% 100%;
-  text-align: left;
-  text-indent: -9999em;
-}
-.slick-autoplay-toggle-button .slick-play-icon:before { 
-  content: 'Start Slider';
-  background-image: url('../img/static-icons/toggle-play.png');
-}
-.slick-autoplay-toggle-button .slick-pause-icon::before { 
-  content: 'Pause Slider';
-  background-image: url('../img/static-icons/toggle-pause.png');
+  
+  .slick-play-icon::before,
+  .slick-pause-icon::before {
+    @include pseudo-gen('', block, relative, 10);
+    overflow: hidden;
+    height: 20px;
+    width: 20px;
+    background: transparent url('../img/spacer.gif') 0 0 no-repeat;
+    background-size: 100% 100%;
+    text-align: left;
+    text-indent: -9999em;
+  }
+  
+  .slick-play-icon::before { 
+    content: 'Start Slider';
+    background-image: url('../img/static-icons/toggle-play.png');
+  }
+
+  .slick-pause-icon::before { 
+    content: 'Pause Slider';
+    background-image: url('../img/static-icons/toggle-pause.png');
+  }
+
 }

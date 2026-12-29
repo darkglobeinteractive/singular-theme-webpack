@@ -1,7 +1,3 @@
-.color-block-cta,
-.color-block-cta * {
-  box-sizing: border-box;
-}
 .color-block-cta {
   @include flexbox-gen($align-items: flex-end);
   position: relative;
@@ -9,62 +5,74 @@
   min-height: 625px;
   border-radius: 56px;
   text-decoration: none;
-}
-.color-block-cta > .wrap { 
-  display: block;
-  position: relative;
-  z-index: 1;
-  padding: 70px;
-}
-.color-block-cta .title {
-  display: block;
-  color: var(--black);
-  font-size: 44px;
-  font-weight: 800;
-  line-height: 1.2em;
-}
-.color-block-cta .text {
-  display: block;
-  color: var(--black);
-  font-size: 32px;
-  font-weight: 400;
-  line-height: 1.3em;
-}
-.color-block-cta .svg-icon.arrow-in-circle,
-.color-block-cta img.svg-arrow-in-circle {
-  display: block;
-  position: absolute;
-  z-index: 2;
-  top: 25px;
-  right: 25px;
-  height: 103px;
-  width: 103px;
-}
 
-@media screen and (max-width: 1600px) {
-
-  .color-block-cta > .wrap { 
-    padding: 50px;
-  }
-  
-}
-
-@media screen and (max-width: 1200px) {
-
-  .color-block-cta {
+  @media screen and (max-width: 1200px) {
     min-height: 500px;
   }
-  .color-block-cta .title {
+
+  &,
+  & * {
+    box-sizing: border-box;
+  }
+
+  & > .wrap { 
+    display: block;
+    position: relative;
+    z-index: 1;
+    padding: 70px;
+
+    @media screen and (max-width: 1600px) {
+      padding: 50px;
+    }
+
+  }
+
+  .title {
+    display: block;
+    color: var(--black);
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1.2em;
+
+    @media screen and (max-width: 1200px) {
+      font-size: 32px;
+    }
+
+  }
+
+  .text {
+    display: block;
+    color: var(--black);
     font-size: 32px;
+    font-weight: 400;
+    line-height: 1.3em;
+
+    @media screen and (max-width: 1200px) {
+      font-size: 24px;
+    }
+
   }
-  .color-block-cta .text {
-    font-size: 24px;
+
+  .svg-icon.arrow-in-circle,
+  img.svg-arrow-in-circle {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    top: 25px;
+    right: 25px;
+    height: 103px;
+    width: 103px;
   }
-  .color-block-cta .svg-icon.arrow-in-circle {
-    height: 75px;
-    width: 75px;
-    top: 20px;
-    right: 20px;
+
+  .svg-icon.arrow-in-circle {
+
+    @media screen and (max-width: 1200px) {
+      height: 75px;
+      width: 75px;
+      top: 20px;
+      right: 20px;
+    }
+
   }
-  
+
 }

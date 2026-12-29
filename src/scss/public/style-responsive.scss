@@ -15,11 +15,13 @@
   /* BLOG FILTERING ----------------------------------------------- */
   .post-list-filtering {
     @include flexbox-gen(column-reverse, wrap, $show-display: false);
-  }
-  .post-list-filtering .filter-category {
-    width: 100%;
-  }
+  
+    .filter-category {
+      width: 100%;
+    }
 
+  }
+  
 }
 
 @media screen and (max-width: 600px) {

@@ -48,47 +48,57 @@ img {
   width: 80px;
   background: transparent url('../img/logo-login.png') 0 0 no-repeat;
   background-size: 100% 100%;
+
+  .logo-link {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--black);
+    text-align: left;
+    text-indent: -9999em;
+  }
+
 }
-.site-logo .logo-link {
-  display: block;
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  color: var(--black);
-  text-align: left;
-  text-indent: -9999em;
-}
+
 
 /* SOCIAL MEDIA NAVIGATION -------------------------------------- */
 /* https://icons8.com/icons/set/social-media */
-ul.social-media,
-ul.social-media * {
-  box-sizing: border-box;
-}
 ul.social-media {
   @include flexbox-gen(row, nowrap);
   list-style-type: none;
   padding: 0;
   margin: 0;
-}
-ul.social-media li { 
-  display: block;
-}
-ul.social-media li.icon {
-  height: 50px;
-  width: 50px;
-}
-ul.social-media li a {
-  display: block;
-  height: 100%;
-  width: 100%;
-  color: var(--black);
-}
-ul.social-media li a > .label {
-  display: none;
+
+  &,
+  & * {
+    box-sizing: border-box;
+  }
+
+  li { 
+    display: block;
+  
+    &.icon {
+      height: 50px;
+      width: 50px;
+    }
+    
+    a {
+      display: block;
+      height: 100%;
+      width: 100%;
+      color: var(--black);
+    }
+
+    & > .label {
+      display: none;
+    }
+
+  }
+
 }
 
 
@@ -97,53 +107,63 @@ ul.social-media li a > .label {
 body {
   background-color: var(--black);
 }
+
 #page {
   position: relative;
   width: 100%;
-  /* max-width: 1600px; */
   margin: 0 auto;
   background-color: var(--white);
 }
+
 body.admin-bar #page {
   padding-top: 32px;
 }
 
 
 /* HEADER ------------------------------------------------------- */
-#header,
-#header * {
-  box-sizing: border-box;
-}
 #header {
   position: relative;
   z-index: 2;
   width: 100%;
+
+  &,
+  & * {
+    box-sizing: border-box;
+  }
+  
+  &.fixed,
+  &.sticky {
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+
+  &.fixed {
+    position: fixed;
+  }
+
+  &.sticky {
+    position: sticky;
+  }
+
+  & > .wrap {
+    @include flexbox-gen(row, nowrap, center, space-between);
+    position: relative;
+    height: 120px;
+    width: 100%;
+  }
+
+  .site-logo {
+    position: relative;
+    z-index: 1;
+  }
+
 }
-#header.fixed,
-#header.sticky {
-  left: 0;
-  top: 0;
-  width: 100%;
-}
+
+// Admin bar is present
 body.admin-bar #header.fixed,
 body.admin-bar #header.sticky {
   top: 32px;
-}
-#header.fixed {
-  position: fixed;
-}
-#header.sticky {
-  position: sticky;
-}
-#header > .wrap {
-  @include flexbox-gen(row, nowrap, center, space-between);
-  position: relative;
-  height: 120px;
-  width: 100%;
-}
-#header .site-logo {
-  position: relative;
-  z-index: 1;
 }
 
 
@@ -159,126 +179,201 @@ body.admin-bar #header.sticky {
 }
 #content {
   box-sizing: border-box;
-}
-#content > *:first-child {
-  margin-top: 0;
-}
-#content > *:last-child {
-  margin-bottom: 0;
+  
+  & > *:first-child {
+    margin-top: 0;
+  }
+
+  & > *:last-child {
+    margin-bottom: 0;
+  }
+
 }
 
 
 /* FOOTER ------------------------------------------------------- */
-#footer,
-#footer * {
-  box-sizing: border-box;
-}
 #footer {
   clear: both;
   position: relative;
   z-index: 1;
-}
-#footer > .wrap {
-  position: relative;
-  height: 100%;
-  width: 100%;
-}
 
-/* vcard */
-#footer .vcard { }
-#footer .vcard .org { }
-#footer .vcard .adr { }
-#footer .vcard .adr .street-address { }
-#footer .vcard .adr .street-address-2 { }
-#footer .vcard .adr .locality { }
-#footer .vcard .adr .region { }
-#footer .vcard .adr .postal-code { }
-#footer .vcard .tel { }
-#footer .vcard .tel a { }
-#footer .vcard .email { }
-#footer .vcard .email a { }
+  &,
+  & * {
+    box-sizing: border-box;
+  }
+  
+  & > .wrap {
+    position: relative;
+    height: 100%;
+    width: 100%;
+  }
 
-/* copyright */
-#footer .copyright { }
+  /* vcard */
+  .vcard { 
+  
+    .org { }
+
+    .adr { 
+
+      .street-address { }
+
+      .street-address-2 { }
+
+      .locality { }
+
+      .region { }
+
+      .postal-code { }
+
+    }
+
+    .tel { 
+
+      a { }
+    }
+
+    .email { 
+
+      a { }
+
+    }
+
+  }
+
+  /* copyright */
+  .copyright { }
+
+}
 
 
 /* GLOBAL PAGINATION -------------------------------------------- */
-.global-pagination { }
-.global-pagination .navigation { }
-.global-pagination .navigation h2 {
-  display: none;
+.global-pagination { 
+
+  .navigation { 
+
+    h2 { 
+      display: none;
+    }
+
+  }
+
+  .nav-links {
+    text-align: center;
+  }
+
+  .page-numbers {
+    display: inline-block;
+    padding: 0 0.2em;
+    text-decoration: none;
+
+    &.current {
+      font-weight: 700;
+    }
+
+    &.next { }
+
+    &.prev { }
+
+  }
+
 }
-.global-pagination .nav-links {
-  text-align: center;
-}
-.global-pagination .page-numbers {
-  display: inline-block;
-  padding: 0 0.2em;
-  text-decoration: none;
-}
-.global-pagination .page-numbers.current {
-  font-weight: 700;
-}
-.global-pagination .page-numbers.next { }
-.global-pagination .page-numbers.prev { }
 
 
 /* RSS FEED BLOCK ----------------------------------------------- */
-.rss-feed-block,
-.rss-feed-block * {
-  box-sizing: border-box;
-}
-.rss-feed-block { }
-.rss-feed-block .rss-feed-item { }
-.rss-feed-block .rss-feed-item .rss-feed-item-link { }
-.rss-feed-block .rss-feed-item .rss-feed-item-link .rss-feed-item-date {
-  display: block;
-}
-.rss-feed-block .rss-feed-item .rss-feed-item-link .rss-feed-item-image {
-  display: block;
-}
-.rss-feed-block .rss-feed-item .rss-feed-item-link .rss-feed-item-image img {
-  display: block;
-  max-width: 100%;
-}
-.rss-feed-block .rss-feed-item .rss-feed-item-link .rss-feed-item-title {
-  display: block;
-}
-.rss-feed-block .rss-feed-item .rss-feed-item-link .rss-feed-item-description {
-  display: block;
+.rss-feed-block { 
+
+  &,
+  & * {
+    box-sizing: border-box;
+  }
+
+  .rss-feed-item { 
+
+    .rss-feed-item-link { 
+
+      .rss-feed-item-date {
+        display: block;
+      }
+
+      .rss-feed-item-image {
+        display: block;
+
+        img {
+          display: block;
+          max-width: 100%;
+        }
+
+      }
+
+      .rss-feed-item-title {
+        display: block;
+      }
+
+      .rss-feed-item-description {
+        display: block;
+      }
+
+    }
+
+  }
+
 }
 
 
 /* SEARCH FORM -------------------------------------------------- */
 /* generated via get_search_form() */
-.search-form,
-.search-form * {
-  box-sizing: border-box;
+.search-form { 
+
+  &,
+  & * {
+    box-sizing: border-box;
+  }
+  
+  .search-form-wrap { 
+    
+    label { 
+      @include visually-hidden();
+    }
+
+    input[name="s"] { }
+    
+    button.search-submit { }
+
+  }
+
 }
-.search-form { }
-.search-form .search-form-wrap { }
-.search-form .search-form-wrap label { 
-  @include visually-hidden();
-}
-.search-form .search-form-wrap input[name="s"] { }
-.search-form .search-form-wrap button.search-submit { }
 
 
 /* SEARCH RESULTS ----------------------------------------------- */
-#search-results,
-#search-results * { box-sizing: border-box; }
-#search-results { }
-#search-results .search-result { 
-  margin: 0 0 2em;
+#search-results { 
+
+  &,
+  & * {
+    box-sizing: border-box;
+  }
+
+  .search-result { 
+    margin: 0 0 2em;
+  
+    .title { 
+      margin: 0 0 0.5em;
+      font-weight: 700;
+    
+      a { }
+
+    }
+
+    .blurb { }
+
+    .more { 
+
+      a { }
+
+    }
+
+  }
+
 }
-#search-results .search-result .title { 
-  margin: 0 0 0.5em;
-  font-weight: 700;
-}
-#search-results .search-result .title a { }
-#search-results .search-result .blurb { }
-#search-results .search-result .more { }
-#search-results .search-result .more a { }
 
 
 /* ACCESSIBILITY - SKIP TO MAIN CONTENT ------------------------- */
@@ -292,21 +387,23 @@ a.skip-main {
   height: 1px;
   background-color: var(--black);
   color: var(--white);
-}
-a.skip-main:focus,
-a.skip-main:active {
-  overflow: auto;
-  z-index: 999;
-  left: auto;
-  top: auto;
-  width: 30%;
-  height: auto;
-  padding: 5px;
-  border: 4px solid red;
-  border-radius: 15px;
-  margin: 10px 35%;
-  font-size: 1.2em;
-  text-align: center;
+
+  &:focus,
+  &:active {
+    overflow: auto;
+    z-index: 999;
+    left: auto;
+    top: auto;
+    width: 30%;
+    height: auto;
+    padding: 5px;
+    border: 4px solid red;
+    border-radius: 15px;
+    margin: 10px 35%;
+    font-size: 1.2em;
+    text-align: center;
+  }
+
 }
 
 
@@ -314,21 +411,26 @@ a.skip-main:active {
 
 
 /* CUSTOM DEBUGGING --------------------------------------------- */
-.debug,
-.debug * {
-  box-sizing: border-box;
-}
 .debug {
   padding: 20px;
+
+  &,
+  & * {
+    box-sizing: border-box;
+  }
+
+  .debug-section + .debug-section {
+    margin-top: 1em;
+  }
+
+  .debug-title {
+    margin: 0 0 0.25em;
+    font-weight: 700;
+  }
+
+  .debug-value { }
+
 }
-.debug .debug-section + .debug-section {
-  margin-top: 1em;
-}
-.debug .debug-title {
-  margin: 0 0 0.25em;
-  font-weight: 700;
-}
-.debug .debug-value { }
 
 
 /* FONTS -------------------------------------------------------- */
