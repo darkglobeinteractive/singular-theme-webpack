@@ -232,6 +232,48 @@ function singular_feed_reader( $feed_url, $article_limit = false ) {
 
 }
 
+
+// POST BLURB: Returns a post's excerpt in its entirety -or- a plain text blurb created from its content
+// $pid: The post ID (defaults to the current post)
+// $length: The maximum number of characters to pull from the content, ending on a complete word (ignored when an actual excerpt exists)
+// $ellipsis: Whether or not to add an ellipsis when the content has been shortened
+function singular_post_blurb( $pid = false, $length = 250, $ellipsis = true ) {
+
+  $pid = ( $pid ?: get_the_ID() );
+
+  // Don't reveal the content of password protected posts
+  if ( post_password_required( $pid ) ) {
+    return '';
+  }
+
+  // If an actual excerpt exists, return all of it
+  if ( has_excerpt( $pid ) ) {
+    return get_the_excerpt( $pid );
+  }
+
+  // Remove shortcodes, then add a space around block-level tags so words don't run together once the tags are stripped
+  $blurb = strip_shortcodes( get_post_field( 'post_content', $pid, 'raw' ) );
+  $blurb = preg_replace( '/<\/?(?:p|div|h[1-6]|ul|ol|li|br|hr|blockquote|figure|figcaption|table|tr|td|th)\b[^>]*>/i', ' $0 ', $blurb );
+  $blurb = wp_strip_all_tags( $blurb );
+
+  // Decode entities so each counts as a single character, then collapse any extra whitespace
+  $blurb = html_entity_decode( $blurb, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+  $blurb = trim( preg_replace( '/\s+/u', ' ', $blurb ) );
+
+  // If the content fits within the length, return all of it
+  if ( mb_strlen( $blurb ) <= $length ) {
+    return esc_html( $blurb );
+  }
+
+  // Shorten to the last complete word (the extra character catches a word that ends exactly at the length)
+  $last_space = mb_strrpos( mb_substr( $blurb, 0, $length + 1 ), ' ' );
+  $blurb = rtrim( mb_substr( $blurb, 0, ( $last_space ?: $length ) ), ' ,;:-' );
+
+  return esc_html( $blurb ).( $ellipsis ? '&hellip;' : '' );
+
+}
+
+
 // RANDOM ID: Generates a random ID
 // $length: The number of characters to use in the ID
 // $prefix: An optional prefix to include at the beginning of the string
